@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti 💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script>
+        // Verificar si está logueado
+        if (sessionStorage.getItem('loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .menu-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        .menu-card:active {
+            transform: translateY(-4px) scale(1.01);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600 mb-4 floating">
+                Para Ti
+            </h1>
+            <p class="text-gray-600 text-lg md:text-xl">Un espacio lleno de amor, solo para nosotros</p>
+        </header>
+        
+        <!-- Main Menu -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            
+            <!-- ¿Cómo te sientes hoy? -->
+            <div class="menu-card bg-gradient-to-br from-pink-400 to-purple-600 rounded-3xl p-8 shadow-2xl text-white flex flex-col items-center justify-center" onclick="window.location.href='como-te-sientes.html'">
+                <div class="text-6xl mb-4">💕</div>
+                <h2 class="text-2xl font-semibold mb-2">¿Cómo te sientes hoy?</h2>
+                <p class="text-white/80 text-center">Mensajes de amor para cada momento</p>
+            </div>
+            
+            <!-- Álbum de Fotos -->
+            <div class="menu-card bg-gradient-to-br from-blue-400 to-cyan-500 rounded-3xl p-8 shadow-2xl text-white flex flex-col items-center justify-center" onclick="window.location.href='album.html'">
+                <div class="text-6xl mb-4">📸</div>
+                <h2 class="text-2xl font-semibold mb-2">Nuestro Álbum</h2>
+                <p class="text-white/80 text-center">Sube y guarda nuestros recuerdos</p>
+            </div>
+            
+            <!-- Muro de Notas -->
+            <div class="menu-card bg-gradient-to-br from-yellow-400 to-orange-500 rounded-3xl p-8 shadow-2xl text-white flex flex-col items-center justify-center" onclick="window.location.href='muro.html'">
+                <div class="text-6xl mb-4">📝</div>
+                <h2 class="text-2xl font-semibold mb-2">Muro de Notas</h2>
+                <p class="text-white/80 text-center">Deja mensajes especiales</p>
+            </div>
+            
+            <!-- Nuestra Historia -->
+            <div class="menu-card bg-gradient-to-br from-rose-400 to-pink-500 rounded-3xl p-8 shadow-2xl text-white flex flex-col items-center justify-center" onclick="window.location.href='historia.html'">
+                <div class="text-6xl mb-4">📖</div>
+                <h2 class="text-2xl font-semibold mb-2">Nuestra Historia</h2>
+                <p class="text-white/80 text-center">Los momentos que nos unen</p>
+            </div>
+            
+        </div>
+        
+        <!-- Footer -->
+        <footer class="text-center mt-16">
+            <p class="text-gray-500 text-sm">Hecho con todo mi amor para ti</p>
+            <div class="heart text-4xl mt-4">❤️</div>
+            <button onclick="logout()" class="mt-6 px-6 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-full hover:opacity-80 transition-opacity">
+                Cerrar sesión
+            </button>
+        </footer>
+    </div>
+    
+    <script src="js/script.js"></script>
+</body>
+</html>

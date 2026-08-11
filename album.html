@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Álbum 📸</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/modal.js"></script>
+    <script>
+        // Verificar si está logueado
+        if (sessionStorage.getItem('loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <style>
+        .photo-card {
+            transition: all 0.3s ease;
+        }
+        .photo-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .upload-zone {
+            border: 3px dashed rgba(236, 72, 153, 0.5);
+            transition: all 0.3s ease;
+        }
+        .upload-zone:hover {
+            border-color: rgba(236, 72, 153, 1);
+            background: rgba(236, 72, 153, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <button onclick="window.location.href='index.html'" class="mb-4 px-4 py-2 bg-white/30 hover:bg-white/50 text-gray-700 rounded-full transition-all">
+                ← Volver al menú
+            </button>
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-500 mb-4">
+                Nuestro Álbum
+            </h1>
+            <p class="text-gray-600">Sube y guarda nuestros recuerdos más especiales</p>
+        </header>
+        
+        <!-- Upload Zone -->
+        <div class="max-w-2xl mx-auto mb-12">
+            <div class="upload-zone bg-white/50 backdrop-blur-sm rounded-3xl p-8 text-center cursor-pointer" onclick="document.getElementById('photoInput').click()">
+                <input type="file" id="photoInput" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)">
+                <div class="text-6xl mb-4">📷</div>
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">Subir fotos</h3>
+                <p class="text-gray-500">Haz clic o arrastra tus fotos aquí</p>
+                <p class="text-gray-400 text-sm mt-2">También puedes tomar una foto directamente</p>
+            </div>
+            
+            <!-- Mobile Camera Button -->
+            <div class="max-w-2xl mx-auto mb-4 md:hidden">
+                <button onclick="document.getElementById('photoInputCamera').click()" class="w-full py-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-xl font-semibold hover:opacity-90 transition-all">
+                    📸 Tomar foto con cámara
+                </button>
+                <input type="file" id="photoInputCamera" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)">
+            </div>
+            
+            <!-- Progress indicator -->
+            <div id="uploadProgress" class="hidden max-w-2xl mx-auto mb-4">
+                <div class="bg-white/50 backdrop-blur-sm rounded-2xl p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-pink-500"></div>
+                        <p class="text-gray-600">Subiendo foto...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Photo Gallery -->
+        <div id="photoGallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <!-- Photos will be loaded here -->
+        </div>
+        
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center py-12">
+            <div class="text-8xl mb-4">📸</div>
+            <p class="text-gray-500 text-lg">Aún no hay fotos en el álbum</p>
+            <p class="text-gray-400">Sube la primera foto para comenzar</p>
+        </div>
+    </div>
+    
+    <script src="js/album.js"></script>
+</body>
+</html>

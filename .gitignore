@@ -1,0 +1,21 @@
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos temporales
+*.tmp
+*.temp
+
+# Archivos de Firebase (NO incluir en el repo compartido)
+firebase.json
+.firebaserc
+.firebase/
+cors.json
+firebase-config.js

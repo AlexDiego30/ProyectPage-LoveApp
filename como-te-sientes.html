@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Cómo te sientes hoy? 💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script>
+        // Verificar si está logueado
+        if (sessionStorage.getItem('loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <style>
+        .mood-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        
+        .mood-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .mood-card.selected {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.5);
+        }
+        
+        .jar-display {
+            animation: jarAppear 1s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.5) rotate(-10deg);
+        }
+        
+        @keyframes jarAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(-10deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+        
+        .message-appear {
+            animation: messageSlide 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        @keyframes messageSlide {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .sparkle-intense {
+            animation: sparkleIntense 1s ease-in-out infinite;
+        }
+        
+        @keyframes sparkleIntense {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+        
+        .heart-rain {
+            position: fixed;
+            font-size: 1.5rem;
+            animation: heartFall 3s linear forwards;
+            opacity: 0;
+        }
+        
+        @keyframes heartFall {
+            0% {
+                opacity: 1;
+                transform: translateY(-100vh) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(255, 255, 255, 0.6);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100">
+    <div class="container mx-auto px-4 py-8">
+        
+        <!-- Selection Screen -->
+        <div id="selectionScreen" class="max-w-4xl mx-auto">
+            <header class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600 mb-4 floating">
+                    ¿Cómo te sientes hoy?
+                </h1>
+                <p class="text-gray-600 text-lg">Selecciona cómo te sientes y te daré un mensaje especial</p>
+            </header>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Sola -->
+                <div class="mood-card bg-gradient-to-br from-blue-400 to-blue-600 rounded-3xl p-8 shadow-2xl" onclick="selectMood('sola')">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">🫙</div>
+                        <h2 class="text-white text-2xl font-semibold mb-2">Me siento sola</h2>
+                        <p class="text-blue-100">Cuando necesitas compañía</p>
+                    </div>
+                </div>
+                
+                <!-- Triste -->
+                <div class="mood-card bg-gradient-to-br from-purple-400 to-purple-600 rounded-3xl p-8 shadow-2xl" onclick="selectMood('triste')">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">🫙</div>
+                        <h2 class="text-white text-2xl font-semibold mb-2">Me siento triste</h2>
+                        <p class="text-purple-100">Cuando el corazón pesa</p>
+                    </div>
+                </div>
+                
+                <!-- Feliz -->
+                <div class="mood-card bg-gradient-to-br from-yellow-400 to-orange-500 rounded-3xl p-8 shadow-2xl" onclick="selectMood('feliz')">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">🫙</div>
+                        <h2 class="text-white text-2xl font-semibold mb-2">Me siento feliz</h2>
+                        <p class="text-yellow-100">Cuando el alma brilla</p>
+                    </div>
+                </div>
+                
+                <!-- Dolor -->
+                <div class="mood-card bg-gradient-to-br from-pink-400 to-rose-500 rounded-3xl p-8 shadow-2xl" onclick="selectMood('dolor')">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">🫙</div>
+                        <h2 class="text-white text-2xl font-semibold mb-2">Tengo dolor</h2>
+                        <p class="text-pink-100">Cuando el cuerpo duele</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="text-center mt-8">
+                <button onclick="goToMain()" class="px-6 py-3 bg-white/30 hover:bg-white/50 text-gray-700 rounded-full transition-all">
+                    Ver todos los frascos
+                </button>
+            </div>
+        </div>
+        
+        <!-- Jar Display Screen -->
+        <div id="jarScreen" class="hidden max-w-2xl mx-auto">
+            <div class="text-center mb-8">
+                <button onclick="goBack()" class="mb-4 px-4 py-2 bg-white/30 hover:bg-white/50 text-gray-700 rounded-full transition-all">
+                    ← Volver
+                </button>
+            </div>
+            
+            <div id="jarContainer" class="text-center">
+                <!-- Jar will be inserted here -->
+            </div>
+            
+            <div id="messageContainer" class="mt-8">
+                <!-- Message will be inserted here -->
+            </div>
+            
+            <div class="text-center mt-8">
+                <button onclick="getNewMessage()" class="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-full hover:opacity-90 transition-all shadow-lg">
+                    Otro mensaje 💕
+                </button>
+            </div>
+        </div>
+        
+    </div>
+    
+    <script src="js/mood.js"></script>
+</body>
+</html>

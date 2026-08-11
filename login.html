@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenida ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .login-container {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .input-field {
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: rgba(236, 72, 153, 0.5);
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+        }
+        
+        .login-btn {
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.4);
+        }
+        
+        .heart-float {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatHeart 4s ease-in-out infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes floatHeart {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        .error-shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-200 via-purple-200 to-blue-200 flex items-center justify-center relative overflow-hidden">
+    <!-- Floating Hearts Background -->
+    <div class="heart-float text-pink-400" style="top: 10%; left: 10%; animation-delay: 0s;">♥</div>
+    <div class="heart-float text-pink-400" style="top: 20%; right: 15%; animation-delay: 0.5s;">♥</div>
+    <div class="heart-float text-pink-400" style="top: 60%; left: 5%; animation-delay: 1s;">♥</div>
+    <div class="heart-float text-pink-400" style="top: 70%; right: 10%; animation-delay: 1.5s;">♥</div>
+    <div class="heart-float text-pink-400" style="top: 40%; left: 20%; animation-delay: 2s;">♥</div>
+    <div class="heart-float text-pink-400" style="top: 80%; left: 40%; animation-delay: 2.5s;">♥</div>
+    
+    <div class="login-container rounded-3xl p-8 md:p-12 shadow-2xl max-w-md w-full mx-4 relative z-10">
+        <div class="text-center mb-8">
+            <div class="text-6xl mb-4 floating">🎁</div>
+            <h1 class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600 mb-2">
+                Bienvenida
+            </h1>
+            <p class="text-gray-600">Este regalo es solo para ti</p>
+        </div>
+        
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label class="block text-gray-700 font-medium mb-2">Usuario</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    class="input-field w-full px-4 py-3 rounded-xl outline-none"
+                    placeholder="Tu nombre especial..."
+                    required
+                >
+                <p class="text-gray-400 text-xs mt-1">Pista: Tu nombre especial</p>
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 font-medium mb-2">Contraseña</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    class="input-field w-full px-4 py-3 rounded-xl outline-none"
+                    placeholder="••••••••"
+                    required
+                >
+                <p class="text-gray-400 text-xs mt-1">Pista: es lo que mas siento por ti</p>
+            </div>
+            
+            <div id="errorMessage" class="text-red-500 text-center text-sm hidden">
+                Usuario o contraseña incorrectos
+            </div>
+            
+            <button 
+                type="submit" 
+                class="login-btn w-full py-4 rounded-xl text-white font-semibold text-lg shadow-lg"
+            >
+                Entrar
+            </button>
+        </form>
+        
+        <div class="text-center mt-6">
+            <p class="text-gray-500 text-sm">Hecho con todo mi amor para ti</p>
+        </div>
+    </div>
+    
+    <script src="js/login.js"></script>
+</body>
+</html>

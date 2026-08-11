@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muro de Notas 📝</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/modal.js"></script>
+    <script>
+        // Verificar si está logueado
+        if (sessionStorage.getItem('loggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <style>
+        .note-card {
+            transition: all 0.3s ease;
+            transform: rotate(var(--rotation));
+        }
+        .note-card:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 10;
+        }
+        .note-yellow { background: linear-gradient(135deg, #fef08a 0%, #fde047 100%); }
+        .note-pink { background: linear-gradient(135deg, #fbcfe8 0%, #f9a8d4 100%); }
+        .note-blue { background: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%); }
+        .note-green { background: linear-gradient(135deg, #bbf7d0 0%, #86efac 100%); }
+        .note-purple { background: linear-gradient(135deg, #ddd6fe 0%, #c4b5fd 100%); }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-blue-100">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <button onclick="window.location.href='index.html'" class="mb-4 px-4 py-2 bg-white/30 hover:bg-white/50 text-gray-700 rounded-full transition-all">
+                ← Volver al menú
+            </button>
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500 mb-4">
+                Muro de Notas
+            </h1>
+            <p class="text-gray-600">Deja mensajes especiales para nosotros</p>
+        </header>
+        
+        <!-- Add Note Form -->
+        <div class="max-w-2xl mx-auto mb-12">
+            <div class="bg-white/50 backdrop-blur-sm rounded-3xl p-6 shadow-lg">
+                <textarea 
+                    id="noteText" 
+                    class="w-full p-4 rounded-xl border-2 border-gray-200 focus:border-yellow-400 focus:outline-none resize-none bg-white/70"
+                    rows="4"
+                    placeholder="Escribe tu mensaje especial..."
+                ></textarea>
+                
+                <div class="flex flex-wrap gap-2 mt-4 mb-4">
+                    <span class="text-gray-600 text-sm">Color:</span>
+                    <button onclick="selectColor('yellow')" class="w-8 h-8 rounded-full bg-yellow-300 border-2 border-transparent hover:border-yellow-500 color-btn" data-color="yellow"></button>
+                    <button onclick="selectColor('pink')" class="w-8 h-8 rounded-full bg-pink-300 border-2 border-transparent hover:border-pink-500 color-btn" data-color="pink"></button>
+                    <button onclick="selectColor('blue')" class="w-8 h-8 rounded-full bg-blue-300 border-2 border-transparent hover:border-blue-500 color-btn" data-color="blue"></button>
+                    <button onclick="selectColor('green')" class="w-8 h-8 rounded-full bg-green-300 border-2 border-transparent hover:border-green-500 color-btn" data-color="green"></button>
+                    <button onclick="selectColor('purple')" class="w-8 h-8 rounded-full bg-purple-300 border-2 border-transparent hover:border-purple-500 color-btn" data-color="purple"></button>
+                </div>
+                
+                <button onclick="addNote()" class="w-full py-3 bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-xl font-semibold hover:opacity-90 transition-all">
+                    Agregar nota 📝
+                </button>
+            </div>
+        </div>
+        
+        <!-- Notes Wall -->
+        <div id="notesWall" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <!-- Notes will be loaded here -->
+        </div>
+        
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center py-12">
+            <div class="text-8xl mb-4">📝</div>
+            <p class="text-gray-500 text-lg">Aún no hay notas en el muro</p>
+            <p class="text-gray-400">Deja el primer mensaje</p>
+        </div>
+    </div>
+    
+    <script src="js/muro.js"></script>
+</body>
+</html>
